@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Apartment Splitter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="card">
+        <h1>Apartment Splitter</h1>
+        <p>Track shared expenses and settle up instantly.</p>
+      </header>
+
+      <section class="card settings">
+        <h2>Customize</h2>
+        <label>
+          Accent color
+          <input id="accentColor" type="color" value="#4f46e5" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Add Expense</h2>
+        <form id="expenseForm">
+          <label>
+            Description
+            <input id="description" type="text" placeholder="Groceries" required />
+          </label>
+          <label>
+            Amount ($)
+            <input id="amount" type="number" min="0" step="0.01" placeholder="35.50" required />
+          </label>
+          <label>
+            Paid by
+            <select id="paidBy">
+              <option>You</option>
+              <option>Girlfriend</option>
+            </select>
+          </label>
+          <button type="submit">Add Expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <div id="summary" class="summary"></div>
+        <button id="settleUp" class="secondary">Settle Balance</button>
+      </section>
+
+      <section class="card">
+        <h2>Expenses</h2>
+        <ul id="expensesList"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
