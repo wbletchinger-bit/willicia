@@ -1,0 +1,26 @@
+services:
+  willicia:
+    build: .
+    image: willicia:latest
+    container_name: willicia
+    restart: unless-stopped
+    ports:
+      # Bound to loopback on the assumption a reverse proxy terminates TLS in
+      # front. Drop the 127.0.0.1 prefix only if this is genuinely public.
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/darkroom"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+    # When the archive outgrows baking photos into the image, stop rebuilding
+    # for every new roll and mount them instead. Requires a rebuild once, since
+    # /darkroom is prerendered from the manifest at build time.
+    #
+    # volumes:
+    #   - ./public/photos:/app/public/photos:ro

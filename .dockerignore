@@ -1,0 +1,22 @@
+.git
+.gitignore
+node_modules
+.next
+out
+npm-debug.log*
+
+# Master scans are gitignored anyway, but never let them into build context:
+# they would be uploaded to the daemon on every build.
+scans/
+
+# Not needed to build or run.
+docs/
+README.md
+*.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Deliberately NOT ignored:
+#   public/photos/   - the derivatives the site serves
+#   data/photos.json - read at build time to prerender /darkroom

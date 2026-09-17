@@ -1,62 +1,71 @@
-# Willicia — photos
+# Willicia
 
-Film scan organization and the hidden `/darkroom` gallery.
+A film photo archive with a hidden gallery at `/darkroom`. Next.js, deployed as
+a container.
 
-The app this is meant for lives on your machine and is not in this repo yet, so
-everything here is written to drop into an existing Next.js App Router project.
-It also runs standalone, so you can see it working before you merge anything.
+Right now this repository is the photo app only. The rest of Willicia can move
+in later without disturbing any of this: the gallery is one route plus a small
+module under `src/photos/`.
 
-## Try it standalone
+## Quick start
 
 ```bash
 npm install
-mkdir -p scans/my-first-roll        # drop a few scans in
+mkdir -p scans/2026-03-ektar-mamiya     # one folder per roll, drop scans in
 npm run photos:ingest
-npm run dev                         # then open /darkroom
+npm run dev                             # open /darkroom
 ```
 
-## Merging into your app
+## How it works
 
-Copy these across:
+Film scans have no EXIF. No capture date, no camera, no exposure. A scanner
+writes only its own scan date, which can be years after the shutter fired, so
+treating file timestamps as capture dates builds an archive that is confidently
+wrong.
 
-| File | What it is |
+What film does have is the **roll**: one stock, one camera, one development
+session, usually one place and one narrow window of time. Describe the roll
+once and every frame inherits it. That is the difference between a job you
+finish and one you abandon at roll four.
+
+`scripts/ingest-photos.mjs` walks `scans/`, builds web and contact-sheet JPEGs,
+and merges into `data/photos.json`. It is incremental, and re-running it never
+overwrites anything you typed by hand.
+
+`/darkroom` reads that manifest and renders a contact sheet by default, with a
+justified gallery view, filters by roll, year, place and tag, and a lightbox
+that shows each frame's inherited roll metadata.
+
+## Layout
+
+| Path | What it is |
 | --- | --- |
-| `src/photos/types.ts` | The roll and frame model |
-| `src/photos/manifest.ts` | Date parsing, roll inheritance, filter facets |
-| `src/app/darkroom/page.tsx` | The route. Server component, loads the manifest |
-| `src/app/darkroom/DarkroomGallery.tsx` | Contact sheet, gallery, filters, lightbox |
-| `src/app/darkroom/darkroom.module.css` | Scoped styling |
+| `scans/` | Your masters. Gitignored. Never leaves your machine |
+| `data/photos.json` | Roll and frame metadata. **The file that matters** |
+| `public/photos/` | Generated web derivatives. Committed, so deploys are static |
 | `scripts/ingest-photos.mjs` | The ingest tool |
+| `src/photos/` | The model, date parsing, roll inheritance, filter facets |
+| `src/app/darkroom/` | The route, gallery and styling |
 
-Then:
+## Commands
 
-1. Add `sharp` to your devDependencies and the three `photos:*` scripts from
-   `package.json`.
-2. Make sure your `tsconfig.json` maps `@/*` to `./src/*`, or rewrite the two
-   `@/photos/...` imports to relative paths.
-3. Keep `data/photos.json` where it is. `page.tsx` reads it from
-   `process.cwd()/data/photos.json`.
+```bash
+npm run photos:check      # dry run, reports what it would do
+npm run photos:ingest     # build derivatives, merge the manifest
+npm run photos:rebuild    # force-rebuild every derivative
+npm run dev               # local dev server
+npm run build             # production build
+```
 
-`src/app/layout.tsx`, `next.config.mjs` and `tsconfig.json` in this repo are
-only scaffolding so it runs standalone. Your app has its own. Do not copy them.
+## Back up `data/photos.json`
 
-## What the page does
+Derivatives regenerate from your masters in a minute. Your hand-typed metadata
+does not exist anywhere else in the world. It is committed on purpose. Treat
+that file as the archive, because it is.
 
-**Contact sheet** is the default view: a uniform grid, in shooting order, with
-frame numbers, each frame fitted rather than cropped so a 6x6 and a 35mm frame
-keep their real shape. It is how you read a roll.
+## More
 
-**Gallery** lays the same frames out in justified full-width rows at their true
-aspect ratios, in the same order.
-
-Both filter by roll, year, place and tag, with live counts. The lightbox shows
-the frame's inherited roll metadata and moves with the arrow keys.
-
-## The one file that matters
-
-`data/photos.json` holds everything you typed by hand. Derivatives regenerate
-from your masters in a minute; that metadata does not exist anywhere else.
-It is committed on purpose. Back it up like it matters, because it does.
-
-Full detail, including the pipeline tradeoffs and how the ingest merge works,
-is in [`docs/PHOTO-WORKFLOW.md`](docs/PHOTO-WORKFLOW.md).
+- [`docs/PHOTO-WORKFLOW.md`](docs/PHOTO-WORKFLOW.md) — the roll model, folder
+  conventions, metadata fields, and how hidden `/darkroom` actually is
+- [`docs/DEPLOY.md`](docs/DEPLOY.md) — Docker setup, adding a roll to a live
+  site, and the failure modes worth recognising

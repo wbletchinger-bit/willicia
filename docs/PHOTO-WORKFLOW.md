@@ -35,9 +35,9 @@ the **masters**:
 - `scans/` is gitignored. Those are your originals, they belong on disk and in
   whatever backup you already trust, not in git history where they are immortal.
 - `public/photos/` is committed. These are 2400px JPEGs, a couple hundred KB
-  each. Committing them means any host that can serve a Next.js app can serve
-  your gallery with no build step, no credentials, and no third-party account
-  that can disappear.
+  each. Committing them means the server just pulls and rebuilds: no upload
+  step, no credentials, and no third-party account that can disappear. See
+  [`DEPLOY.md`](DEPLOY.md) for the container setup.
 - `data/photos.json` is committed, and it is the important one. Derivatives can
   be regenerated from the masters at any time. Your hand-typed metadata - which
   roll this was, what you shot it on, where you were standing - exists nowhere
