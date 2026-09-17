@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.DS_Store
+
+# Master scans. These are the originals: large, and backed up outside git.
+# Everything in here is reproducible into public/photos via the ingest script.
+scans/
+
+# NOT ignored, deliberately:
+#   data/photos.json  - your hand-typed roll metadata. It exists nowhere else.
+#   public/photos/    - web derivatives, so a deploy needs no build-time ingest.
