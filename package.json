@@ -1,0 +1,27 @@
+{
+  "name": "willicia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Film photo archive with an unlisted darkroom gallery.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "photos:ingest": "node scripts/ingest-photos.mjs --scans ./scans",
+    "photos:rebuild": "node scripts/ingest-photos.mjs --scans ./scans --force",
+    "photos:check": "node scripts/ingest-photos.mjs --scans ./scans --dry-run"
+  },
+  "dependencies": {
+    "next": "^16.3.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.6",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
+  }
+}
